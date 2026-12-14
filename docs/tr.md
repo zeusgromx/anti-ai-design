@@ -6,6 +6,8 @@ Anti AI Design, bir arayüzün neden sıradan göründüğünü somut örneklerl
 
 ## Kurulum
 
+Kurulum komutu için Node.js 22.20 veya üzeri kullan.
+
 ```sh
 npx skills add zeusgromx/anti-ai-design --skill anti-ai-design
 ```
@@ -16,7 +18,7 @@ Listeden kullandığın aracı ve projeyi seç. Elle kurulum için [skill klasö
 | --- | --- |
 | Codex | `.agents/skills/anti-ai-design/` |
 | Claude Code | `.claude/skills/anti-ai-design/` |
-| Cursor | `.cursor/skills/anti-ai-design/` |
+| Cursor | `.agents/skills/anti-ai-design/` |
 
 ## Kullanım
 

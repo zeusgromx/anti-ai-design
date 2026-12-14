@@ -66,6 +66,16 @@ export async function run({url,widths,out,baseline}) {
     }
   })
   result.deltas = compare(result,prior)
+  // Only read predictable sibling files for the requested widths.
+  if (prior) for (const page of result.pages) {
+    const file = await readFile(join(dirname(baseline),page.width+'.jpg')).catch(error=>{
+      if (error.code !== 'ENOENT') throw error
+    })
+    if (file?.[0] === 0xff && file[1] === 0xd8 && file[2] === 0xff) {
+      page.baselineImage = 'before-'+page.width+'.jpg'
+      shots.push([page.baselineImage,file])
+    }
+  }
   await mkdir(dirname(out),{recursive:true})
   await mkdir(out)
   await Promise.all([...shots,['report.json',JSON.stringify(result,null,2)+'\n'],['index.html',html(result)]]

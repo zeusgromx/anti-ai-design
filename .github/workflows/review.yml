@@ -26,6 +26,18 @@ jobs:
         env:
           DESIGN_E2E: '1'
       - run: npm run examples
+      - name: Check clean project installs
+        env:
+          DISABLE_TELEMETRY: '1'
+        run: |
+          cd "$(mktemp -d)"
+          npx --yes skills@1.11.0 add "$GITHUB_WORKSPACE" --skill anti-ai-design -a codex cursor claude-code --copy -y
+          for location in .agents .claude; do
+            base="$location/skills/anti-ai-design"
+            test -s "$base/SKILL.md"
+            test -s "$base/references/review.md"
+            node "$base/scripts/audit.mjs" --help
+          done
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

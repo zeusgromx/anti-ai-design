@@ -11,6 +11,8 @@ A design review skill for **Claude Code, Codex and Cursor**. Give your agent a w
 
 ## Install
 
+Use Node.js 22.20 or later for the [skills installer](https://github.com/vercel-labs/skills).
+
 ```sh
 npx skills add zeusgromx/anti-ai-design --skill anti-ai-design
 ```
@@ -21,7 +23,7 @@ Choose your agent and project in the installer. For a manual install, copy the e
 | --- | --- | --- |
 | Codex | `.agents/skills/anti-ai-design/` | `$anti-ai-design Review the pricing page. Leave the code unchanged.` |
 | Claude Code | `.claude/skills/anti-ai-design/` | `/anti-ai-design Refine the checkout. Preserve validation and tracking.` |
-| Cursor | `.cursor/skills/anti-ai-design/` | `Use anti-ai-design to improve this dashboard for keyboard users.` |
+| Cursor | `.agents/skills/anti-ai-design/` | `Use anti-ai-design to improve this dashboard for keyboard users.` |
 
 ## See the same chair twice
 
@@ -79,7 +81,7 @@ npm run audit -- http://localhost:3000 --out .design-review/before
 npm run audit -- http://localhost:3000 --out .design-review/after --baseline .design-review/before/report.json
 ```
 
-Each run produces **HTML, JSON and viewport screenshots**. Use `--widths 390,768,1440` on both commands to change the defaults. The HTML comparison lists signal counts per width. Inspect both sets of screenshots for visual differences.
+Each run produces **HTML, JSON and viewport screenshots**. Use `--widths 390,768,1440` on both commands to change the defaults. The comparison lists signal counts per width and copies matching baseline JPEGs into the new report for side-by-side inspection.
 
 | Evidence | Interpretation |
 | --- | --- |

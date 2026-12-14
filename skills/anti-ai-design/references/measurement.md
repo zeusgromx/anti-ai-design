@@ -9,7 +9,7 @@ node skills/anti-ai-design/scripts/audit.mjs http://localhost:3000 --widths 390,
 node skills/anti-ai-design/scripts/audit.mjs http://localhost:3000 --widths 390,768,1440 --out .design-review/second --baseline .design-review/first/report.json
 ```
 
-Use a fresh output folder per run. Open index.html locally. Compare the same route, content, state and widths. The collector rejects a baseline with different viewport widths. It cannot verify that two routes represent equivalent content. A lower count can also mean missing content.
+Use a fresh output folder per run. Open index.html locally. Compare the same route, content, state and widths. The collector rejects a baseline with different viewport widths. It cannot verify that two routes represent equivalent content. A lower count can also mean missing content. With a baseline, matching JPEGs beside the old JSON are copied into the new report. Keep both sets private.
 
 Only use trusted local development pages containing synthetic data. Initial URLs must use loopback. Ordinary page loads can still contact services, run scripts and cause side effects. No crawler, authentication bypass, automatic clicking or uploads. The browser uses a separate profile. Reports include rendered pixels and may reveal private material. Ignore .design-review/ in version control. Do not publish captures without approval.
 

@@ -21,7 +21,7 @@ select{max-width:145px;padding:6px}
 #product{display:grid;grid-template-columns:1.1fr 1fr;background:var(--paper);overflow-wrap:anywhere}
 .media{display:grid;place-items:center;position:relative;min-height:clamp(445px,42vw,635px);overflow:hidden;background:#ebd3bd}
 .media img{width:100%;height:100%;object-fit:cover;position:absolute}
-.index{position:absolute;inset:auto auto 5% 6%;font:12px monospace;letter-spacing:.08em}
+.index{position:absolute;inset:auto auto 5% 6%;font:13px monospace;letter-spacing:.08em}
 .info{align-self:center;padding:clamp(30px,5vw,76px);min-width:0}
 .eyebrow,.sku,.specs{font-size:14px}
 .eyebrow{letter-spacing:.07em;text-transform:uppercase;padding-bottom:17px;border-bottom:1px solid #b5afa3}
@@ -45,6 +45,7 @@ h2{font-size:clamp(23px,2.3vw,36px);letter-spacing:-.055em;line-height:1.08}
 ol{padding:0;margin:0;list-style:none;counter-reset:line}
 ol li{counter-increment:line;display:flex;gap:20px;padding-bottom:11px}
 ol li:before{content:"0" counter(line);color:#62675c;font:14px/1.7 monospace}
+.link,footer a{display:inline-flex;align-items:center;gap:5px;min-height:40px}
 .link{align-self:center}
 .notes .link{align-self:start;border-bottom:1px solid;padding-bottom:2px}
 .command{background:var(--ink);color:white;justify-content:space-between;padding:14px 18px;gap:14px;min-width:0}
@@ -73,7 +74,7 @@ footer{padding:32px 0 64px}
   .bar{padding:15px 0}.segment button{font-size:13px;padding:7px 14px}
   #product{grid-template-columns:100%}
   .media{min-height:0;aspect-ratio:1.16}.media img{object-position:center 58%}
-  .info{padding:23px}.eyebrow{font-size:12px;padding-bottom:10px}
+  .info{padding:23px}.eyebrow{font-size:13px;padding-bottom:10px}
   h1{font-size:clamp(48px,14vw,76px);margin:16px 0 10px}
   .specs{font-size:14px}.specs li+li:before{margin:0 7px}
   .buy{padding-top:15px;gap:10px}.price{font-size:24px}#action{min-height:46px;padding:12px;font-size:15px}

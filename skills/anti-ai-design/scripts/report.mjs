@@ -30,6 +30,10 @@ export function compare(current,prior) {
 export const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 
+function screenshot(file,label) {
+  return `<a href="${esc(file)}"><strong>${label} ↗</strong><img src="${esc(file)}" alt="${label} viewport"></a>`
+}
+
 export function html({pages,deltas}) {
   return `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,14 +47,20 @@ section{border-top:2px solid;margin-top:42px}article{display:grid;grid-template-
 img{max-width:100%;border:1px solid #ccc}a{color:inherit}code{display:block;overflow-wrap:anywhere;font-size:13px}
 ul{list-style:none;padding:0;margin:0}li{border-bottom:1px solid #ccc;padding:12px 0}li:first-child{padding-top:0}
 small{display:block;color:#51534b;font-size:14px}p{overflow-wrap:anywhere}article>*{min-width:0}
+article a{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-decoration:none}
+article a:hover strong{text-decoration:underline}article a img{align-self:center}
+.paired ul{grid-column:1/-1}h2{margin-bottom:0}nav{display:flex;gap:14px}
 @media(max-width:700px){article{grid-template-columns:1fr}}
 </style><header>✳ &nbsp; Anti AI Design</header><main><h1>Design review.</h1>
 <p>Inspect each signal against the task. Counts describe occurrences and cannot determine who made the page.</p>
-${pages.map((p,i)=>`<section><h2>${p.width} px</h2>
+<nav>${pages.map(p=>'<a href="#w'+p.width+'">'+p.width+' px ↓</a>').join('')}</nav>
+${pages.map((p,i)=>`<section id="w${p.width}"><h2>${p.width} px</h2>
 <p>Font sizes · ${esc(p.inventory.fontSizes.join(', ') || '—')}<br>Families · ${esc(p.inventory.families.join(', ') || '—')}
 <br>Corner radii · ${esc(p.inventory.radii.join(', ') || '—')} · Gradients ${p.inventory.gradients} · Shadows ${p.inventory.shadows}</p>
 ${deltas ? '<p><b>Baseline → Current</b><br>'+deltas[i].map(d=>rules[d.id][0]+' '+d.before+' → '+d.after).join(' · ')+'</p>' : ''}
-<article><a href="${p.width}.jpg"><img src="${p.width}.jpg" alt="Captured page at ${p.width} pixels"></a>
+<article class="${p.baselineImage ? 'paired' : ''}">
+${p.baselineImage ? screenshot(p.baselineImage,'Before') : ''}
+${screenshot(p.width+'.jpg',p.baselineImage ? 'After' : 'Current')}
 <ul>${p.evidence.map(e=>`<li><b>${rules[e.id][0]}</b> · ${esc(e.value)}
 <code>${esc(e.selector)}</code><small>${rules[e.id][1]}</small></li>`).join('') || '<li>No signals from these checks. Inspect the screenshot manually.</li>'}</ul></article></section>`).join('')}</main></html>`
 }
