@@ -1,0 +1,15 @@
+{
+  "name": "anti-ai-design",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "A design review skill and local browser evidence collector.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/audit.test.mjs",
+    "demo": "node test/serve.mjs",
+    "audit": "node skills/anti-ai-design/scripts/audit.mjs",
+    "examples": "node test/examples.mjs"
+  },
+  "engines": {"node": ">=22.15"}
+}

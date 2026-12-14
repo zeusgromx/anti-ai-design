@@ -1,0 +1,46 @@
+name: Design checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Validate the skill
+        run: |
+          python -m pip install PyYAML==6.0.3
+          curl -fsSL https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator/scripts/quick_validate.py -o "$RUNNER_TEMP/validate.py"
+          python "$RUNNER_TEMP/validate.py" skills/anti-ai-design
+      - run: npm test
+        env:
+          DESIGN_E2E: '1'
+      - run: npm run examples
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: docs
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy demo and example reports
+        id: deployment
+        uses: actions/deploy-pages@v4

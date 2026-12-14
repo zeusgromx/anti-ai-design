@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anti AI Design"
+  short_description: "Audit generic UI and refine it with visual evidence"
+  default_prompt: "Use $anti-ai-design to audit and refine this interface while preserving its brand, content and interactions."

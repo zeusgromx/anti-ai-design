@@ -1,0 +1,21 @@
+name: Design case
+description: Share a repeatable design issue or a false positive
+title: "[Design case] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What is the user trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What did you observe?
+      description: Include the viewport, locale and a synthetic example. Remove all private data.
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: When should this pattern stay unchanged?

@@ -1,0 +1,6 @@
+.design-review/
+node_modules/
+docs/reports/
+.env*
+.DS_Store
+*.log

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anti AI Design — A product page, before and after</title>
+  <meta name="description" content="Compare two working product pages, inspect the changes and try a local design review skill for Claude Code, Cursor and Codex.">
+  <meta property="og:image" content="https://zeusgromx.github.io/anti-ai-design/assets/cover.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/mark.svg">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" dir="ltr" href="./"><img width="34" height="34" src="assets/mark.svg" alt="">Anti AI Design</a>
+    <select id="language" aria-label="Language"></select>
+    <a class="github" href="https://github.com/zeusgromx/anti-ai-design" dir="ltr">GitHub ↗</a>
+  </header>
+  <main>
+    <div class="bar">
+      <div class="segment">
+        <button data-mode="before" data-i="before"></button>
+        <button data-mode="after" data-i="after"></button>
+      </div>
+      <a class="link" href="#install"><span data-i="install"></span> ↓</a>
+    </div>
+    <section id="product">
+      <div class="media">
+        <img id="chair" width="1254" height="1254" src="assets/forma.webp" alt="">
+        <span class="index" dir="ltr">01 / 01</span>
+      </div>
+      <div class="info">
+        <div class="eyebrow"><span data-i="kind"></span><span dir="ltr">F—01</span></div>
+        <h1 dir="auto"></h1>
+        <div class="subtitle" data-i="sub"></div>
+        <div class="sku" dir="ltr">Forma 01</div>
+        <p class="description" data-i="body"></p>
+        <ul class="specs">
+          <li><i></i><span data-i="red"></span></li>
+          <li data-i="wool"></li><li data-i="wood"></li>
+        </ul>
+        <div class="buy">
+          <span class="price" dir="ltr">€840</span>
+          <button id="action" aria-describedby="notice"></button>
+        </div>
+        <div class="notice" id="notice" data-i="warning"></div>
+      </div>
+    </section>
+    <section class="notes">
+      <h2 data-i="notes"></h2>
+      <ol>
+        <li data-i="headlineTip"></li>
+        <li data-i="imageTip"></li>
+        <li data-i="actionTip"></li>
+      </ol>
+      <a id="report" class="link"><span data-i="report"></span> ↗</a>
+    </section>
+    <section id="install">
+      <h2 data-i="install"></h2>
+      <div class="command"><code dir="ltr">npx skills add zeusgromx/anti-ai-design --skill anti-ai-design</code><button id="copy" data-i="copy"></button></div>
+      <blockquote><bdi>$anti-ai-design</bdi> <span data-i="prompt"></span></blockquote>
+    </section>
+    <footer><a href="https://github.com/zeusgromx/anti-ai-design/blob/main/skills/anti-ai-design/SKILL.md"><span data-i="how"></span> ↗</a><span dir="ltr">MIT / v1.0.0</span></footer>
+  </main>
+</body></html>
